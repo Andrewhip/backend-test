@@ -13,9 +13,10 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         self.stdout.write('Создание товаров...')
         
-        # Удаляем старые
-        ProductCondition.objects.all().delete()
-        Product.objects.all().delete()
+        # Проверяем есть ли уже товары
+        if Product.objects.exists():
+            self.stdout.write(self.style.WARNING('Товары уже существуют. Пропускаем создание.'))
+            return
         
         # Основные тарифы
         basic = Product.objects.create(
