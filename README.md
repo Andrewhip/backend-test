@@ -277,8 +277,6 @@ docker-compose exec web pytest
 - Встраивается в Excel как текст
 - Легко конвертируется в PNG/PDF
 
-## 🚀 Развитие проекта
-
 ### TODO
 - [ ] Rate limiting для API
 - [ ] Аутентификация через JWT
